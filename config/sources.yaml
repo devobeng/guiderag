@@ -1,0 +1,21 @@
+# Guideline corpus. Each entry is downloaded to data/raw/<id>.pdf and verified by SHA-256.
+# To add a document: add an entry, run `guiderag ingest download`, and paste the
+# reported checksum here. Licences: WHO publications are CC BY-NC-SA 3.0 IGO.
+sources:
+  - id: who-malaria-2026
+    title: WHO guidelines for malaria
+    version: "2026-09-10"
+    publisher: World Health Organization
+    landing_page: https://www.who.int/publications/i/item/guidelines-for-malaria
+    url: https://iris.who.int/server/api/core/bitstreams/d3c6488b-3ee6-41cb-960f-ddf0202cd74d/content
+    sha256: 4e2c67b2ec74124ee2f3e388c57915c4a42ff035c570bd4b5de39e2e588de43b
+    licence: CC BY-NC-SA 3.0 IGO
+
+  - id: who-hypertension-2021
+    title: Guideline for the pharmacological treatment of hypertension in adults
+    version: "2021-08-24"
+    publisher: World Health Organization
+    landing_page: https://www.who.int/publications/i/item/9789240033986
+    url: https://iris.who.int/server/api/core/bitstreams/f062769d-f075-4a00-87af-0a2106e0bd04/content
+    sha256: 57f6376d5c9bc4ea6c44873625547c8a5443d5a6ad8c8c422733681563db05fb
+    licence: CC BY-NC-SA 3.0 IGO

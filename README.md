@@ -11,7 +11,7 @@ Cited question answering over WHO clinical guidelines. GuideRAG retrieves the pa
 | Area | State |
 | --- | --- |
 | Repo, CI, Docker, health checks | Done |
-| PDF ingestion and chunking | In progress |
+| PDF ingestion and chunking | Done (v1: 2 guidelines, 1,778 chunks) |
 | Eval set and runner | Planned |
 | Hybrid retrieval and reranking | Planned |
 | MCP server and agent | Planned |
@@ -48,6 +48,19 @@ Run the API on your machine against the Docker database instead:
 docker compose up -d db
 make dev
 ```
+
+## Ingestion
+
+```bash
+make ingest           # download, verify, parse and chunk every source in config/sources.yaml
+```
+
+Or step by step with `uv run guiderag ingest download | parse | chunk`. Outputs go to `data/processed/`: one `<id>.parsed.json` per document (per-page markdown plus outline) and a single `chunks.jsonl`.
+
+| Source | Pages | Chunks |
+| --- | --- | --- |
+| [WHO guidelines for malaria](https://www.who.int/publications/i/item/guidelines-for-malaria), 10 Sep 2026 | 494 | 1,646 |
+| [Guideline for the pharmacological treatment of hypertension in adults](https://www.who.int/publications/i/item/9789240033986), 2021 | 61 | 132 |
 
 ## Development
 

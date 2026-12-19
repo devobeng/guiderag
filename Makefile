@@ -1,4 +1,4 @@
-.PHONY: install dev up down lint fmt typecheck test test-integration check
+.PHONY: install dev up down lint fmt typecheck test test-integration check ingest
 
 install:
 	uv sync
@@ -32,3 +32,6 @@ test-integration:
 		uv run pytest -m integration --no-cov
 
 check: lint typecheck test
+
+ingest:
+	uv run guiderag ingest all
