@@ -1,4 +1,5 @@
 import json
+import re
 from pathlib import Path
 
 from typer.testing import CliRunner
@@ -8,6 +9,7 @@ from guiderag.ingest.models import TocEntry
 from tests.unit.ingest.conftest import make_doc
 
 runner = CliRunner()
+ANSI = re.compile(r"\x1b\[[0-9;]*m")
 
 
 def test_chunk_command_writes_jsonl(tmp_path: Path) -> None:
@@ -28,5 +30,7 @@ def test_chunk_command_writes_jsonl(tmp_path: Path) -> None:
 def test_chunk_command_explains_missing_input(tmp_path: Path) -> None:
     result = runner.invoke(app, ["ingest", "chunk", "--out-dir", str(tmp_path)])
     assert result.exit_code != 0
-    flat = "".join(result.output.replace("│", "").split())  # the error box wraps long paths
+    # CI forces coloured output and the error box wraps long paths, so compare plain text.
+    plain = ANSI.sub("", result.output).replace("│", "")
+    flat = "".join(plain.split())
     assert "run`ingestparse`first" in flat
